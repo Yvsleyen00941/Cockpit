@@ -2,7 +2,7 @@
 
 [![Homebrew](https://img.shields.io/badge/Homebrew-cask-FBB040?style=flat-square&logo=homebrew)](https://github.com/Yvsleyen00941/homebrew-tap)
 [![Website](https://img.shields.io/badge/Website-yorben.me-08090d?style=flat-square&logo=safari)](https://yorben.me/cockpit/)
-[![Architecture Article](https://img.shields.io/badge/Architecture-Read%20Deep%20Dive-black?style=flat-square&logo=safari)](https://yorben.me/cockpit//articles/building-cockpit-macos-hud.html)
+[![Architecture Article](https://img.shields.io/badge/Architecture-Read%20Deep%20Dive-black?style=flat-square&logo=safari)](https://yorben.me/articles/building-cockpit-macos-hud.html)
 [![Downloads](https://img.shields.io/github/downloads/Yvsleyen00941/Cockpit/total?style=flat-square&color=28a745&logo=apple)](https://github.com/Yvsleyen00941/Cockpit/releases)
 [![Stars](https://img.shields.io/github/stars/Yvsleyen00941/Cockpit?style=flat-square&color=yellow)](https://github.com/Yvsleyen00941/Cockpit/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
@@ -224,7 +224,12 @@ The wire protocol is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 - **The USB-C bridge** follows Apple's usbmux protocol but hasn't been tested
   against a physical iPad yet. Wi-Fi remains the default path.
 
-## Also by Yorben
+## More apps by Yorben
 
-- **[Tape](https://github.com/Yvsleyen00941/Tape)** — Stock ticker for macOS in the empty corner beside the Dock.
-- **[Rime](https://github.com/Yvsleyen00941/Rime)** — Distraction-free reading engine for PDF, EPUB, and Markdown with typography-first continuous layout.
+All free and open source.
+
+- **[Veil](https://github.com/Yvsleyen00941/Veil)**: Focus app for Mac: the whole screen freezes over, except the one or two apps you work in. [Website](https://yorben.me/veil/)
+- **[Rime](https://github.com/Yvsleyen00941/Rime)**: PDF reader for Mac: only the page is left, the rest freezes over. [Website](https://yorben.me/rime/)
+- **[Tape](https://github.com/Yvsleyen00941/Tape)**: Stock ticker in the empty corner beside the Dock. [Website](https://yorben.me/tape/)
+- **[Needle](https://github.com/Yvsleyen00941/Needle)**: What’s playing, in the empty corner beside the Dock. [Website](https://yorben.me/needle/)
+- **[Waybill](https://github.com/Yvsleyen00941/Waybill)**: A delivery game for iPad, in 3D. [Website](https://yorben.me/waybill/)
