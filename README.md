@@ -9,6 +9,9 @@
 [![Swift](https://img.shields.io/badge/Swift-5.10%20%7C%206.0-orange?style=flat-square&logo=swift)](https://swift.org)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20iPadOS-lightgrey?style=flat-square&logo=apple)](https://yorben.me/cockpit/)
 
+> [!TIP]
+> **Exams coming up?** Try [Hup](https://yorben.me/hup/), free for Mac and Windows: open TikTok or Shorts while you study, and a little guy climbs up your browser and smashes the tab shut.
+
 Your Mac, at your fingertips. The iPad next to your keyboard becomes a
 control surface:
 
