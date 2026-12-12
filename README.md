@@ -53,7 +53,7 @@ Cockpit starts empty. The bar at the top of Today connects your sources, and you
 | Contacts | Names instead of phone numbers | Click **Contacts**, then Allow |
 | Notifications | Price alerts, meeting reminders, briefings | Click **Notifications**, then Allow |
 | Notion | Your tasks and deadlines, two-way | Sign in with Notion, then pick your tasks database |
-| Gemini | Ask Cockpit and the briefings | Optional, with your own API key from [Google AI Studio](https://aistudio.google.com/apikey) |
+| Gemini | Ask Cockpit in plain words, written briefings and TL;DRs | Optional, with your own API key from [Google AI Studio](https://aistudio.google.com/apikey) |
 
 Shortcuts: **⌘1** to **⌘5** switch screens, **⌘K** or **⌥Space** opens Ask Cockpit, **⌃⌥N** is quick capture.
 
