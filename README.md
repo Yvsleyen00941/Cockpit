@@ -1,231 +1,80 @@
-# Cockpit (Control Center)
+# Cockpit
 
-[![Homebrew](https://img.shields.io/badge/Homebrew-cask-FBB040?style=flat-square&logo=homebrew)](https://github.com/Yvsleyen00941/homebrew-tap)
+**Your whole day in one window.** A free daily dashboard for Mac and Windows: calendar, Notion tasks, the mail and messages that need a reply, music and portfolio, around a 24-hour day dial.
+
 [![Website](https://img.shields.io/badge/Website-yorben.me-08090d?style=flat-square&logo=safari)](https://yorben.me/cockpit/)
-[![Architecture Article](https://img.shields.io/badge/Architecture-Read%20Deep%20Dive-black?style=flat-square&logo=safari)](https://yorben.me/articles/building-cockpit-macos-hud.html)
-[![Downloads](https://img.shields.io/github/downloads/Yvsleyen00941/Cockpit/total?style=flat-square&color=28a745&logo=apple)](https://github.com/Yvsleyen00941/Cockpit/releases)
-[![Stars](https://img.shields.io/github/stars/Yvsleyen00941/Cockpit?style=flat-square&color=yellow)](https://github.com/Yvsleyen00941/Cockpit/stargazers)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
-[![Swift](https://img.shields.io/badge/Swift-5.10%20%7C%206.0-orange?style=flat-square&logo=swift)](https://swift.org)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20iPadOS-lightgrey?style=flat-square&logo=apple)](https://yorben.me/cockpit/)
+[![Homebrew](https://img.shields.io/badge/Homebrew-cask-FBB040?style=flat-square&logo=homebrew)](https://github.com/Yvsleyen00941/homebrew-tap)
+[![Downloads](https://img.shields.io/github/downloads/Yvsleyen00941/Cockpit/total?style=flat-square&color=28a745)](https://github.com/Yvsleyen00941/Cockpit/releases)
+[![Platform](https://img.shields.io/badge/Platform-macOS%2026%20%7C%20Windows%2010%20%26%2011-lightgrey?style=flat-square)](https://yorben.me/cockpit/)
+
+![Cockpit's Today screen: the day dial in the middle, with the next meeting, portfolio, music, signals and agenda around it](docs/cockpit/today.webp)
+
+*Screens show sample data.*
 
 > [!TIP]
 > **Exams coming up?** Try [Hup](https://yorben.me/hup/), free for Mac and Windows: open TikTok or Shorts while you study, and a little guy climbs up your browser and smashes the tab shut.
 
-Your Mac, at your fingertips. The iPad next to your keyboard becomes a
-control surface:
+## Download
 
-- **Contextual keys** follow whatever is in front: Safari, Xcode, Notion,
-  Terminal, Finder, calls.
-- **Live dashboards** show your trading bot, WHOOP recovery, calendar,
-  Focus, music and the Mac's vitals.
-- **The day, planned:** a Morning Brief, a top-3, Pomodoro and deep-work
-  timers.
-
-It has two native apps and no third-party dependencies:
-
-- **Control Center** for iPad, plus a compact iPhone version with widgets,
-  a Live Activity, Siri and Control Center controls.
-- **ControlCenter Helper**, a macOS menu-bar app that owns all the data and
-  does the work.
-
-They talk over the local network (or the USB-C cable) with end-to-end
-encryption. Nothing touches a cloud.
-
-| Page | Shows |
-|---|---|
-| **Home** | Four quadrants: bot, recovery, Focus & schedule, Mac & media |
-| **Brief** | 06:00–10:00: greeting, Antwerp weather, recovery, overnight trades, agenda, top 3, **Start the day** |
-| **Bot** | P&L chart, positions, trade log, health, pause/resume/close-all |
-| **Study** | Lecture-aware: Pomodoro, next lecture, quick-launch and study shortcut keys |
-| **Meeting** | Mute, camera, hand, share, leave, for whichever call app is open |
-| **Mac** | CPU per core, memory pressure, battery, processes, app switcher, window tiling |
-| **Markets** | PortTracker net worth, movers, turbos near knockout |
-| **Safari, Xcode, Notion, Terminal, Finder** | The right keys for that app, switched to automatically |
-
-
-## Install via Homebrew
+**Mac** (macOS 26 or later, Apple silicon and Intel): [Cockpit-macOS-v1.1.0.zip](https://github.com/Yvsleyen00941/Cockpit/releases/download/v1.1.0/Cockpit-macOS-v1.1.0.zip), or with Homebrew:
 
 ```bash
 brew install --cask Yvsleyen00941/tap/cockpit
 ```
 
-Or download the pre-built `.dmg` directly from [Releases](https://github.com/Yvsleyen00941/Cockpit/releases/latest).
+Cockpit isn't notarized, so macOS won't open it the first time. Go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
-How it all fits together, in short:
+**Windows** (10 and 11): [x64](https://github.com/Yvsleyen00941/Cockpit/releases/download/v1.1.0/Cockpit-Windows-x64-v1.0.0.zip) for almost every PC, [ARM64](https://github.com/Yvsleyen00941/Cockpit/releases/download/v1.1.0/Cockpit-Windows-ARM64-v1.0.0.zip) for Snapdragon laptops. Unzip and open `Cockpit.exe`. SmartScreen may ask once: **More info → Run anyway**.
 
-- One hub on the Mac holds all the state.
-- Each data source runs only while a screen needs it.
-- One action language drives every button, widget, Siri phrase and script.
-- A rule engine picks the page from the app, URL, calendar, Focus and timers.
+## What it shows
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full picture.
-
-## Requirements
-
-- Mac with macOS 14 or later (the helper)
-- iPad with iPadOS 17 or later; iPhone with iOS 17 or later. Control Center
-  controls need iOS 18.
-- Xcode 16 or later. The project is generated by [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-  from `project.yml`, and the generated project is committed.
-
-## Build and run
-
-1. **Signing:** `Config/Base.xcconfig` uses team `34LM5DW4G4` with automatic
-   signing. To use another team, create `Config/Local.xcconfig` (it's
-   gitignored):
-
-   ```
-   DEVELOPMENT_TEAM = ABCDE12345
-   ```
-
-   The bundle IDs are `be.yorben.controlcenter` (with `.widgets` and
-   `.helper`), and the App Group is `group.be.yorben.controlcenter`.
-2. **Mac helper:** run the `ControlCenterHelper` scheme from Xcode to try it.
-   To install it for real, run:
-
-   ```sh
-   Tools/install-helper.sh
-   ```
-
-   This builds a signed Release copy, puts it in `/Applications` (the only
-   place it registers itself to start at login), and launches it.
-3. **iPad:** select the `ControlCenter` scheme and your iPad, then Run. On
-   first launch, pick your Mac and type the 6-digit code it shows. After that,
-   connecting is automatic. **Explore the demo first** runs the whole app on
-   simulated data, with no Mac needed.
-4. **iPhone:** the same scheme, run on your iPhone. It has compact pages,
-   widgets, the Live Activity and controls.
-
-If you changed `project.yml`, regenerate with `xcodegen generate`.
-
-> **Free Personal Team:** apps signed this way stop launching after
-> 7 days, so re-run them from Xcode weekly. Live Activity *push* updates need
-> a paid membership; without it, the Live Activity still updates whenever the
-> iPhone app runs, and its timer counts down on its own.
-
-## Permissions (on the Mac)
-
-The helper's **Preferences → Permissions** shows each item with a **Grant**
-button. The menu bar also warns about anything that's missing.
-
-| Permission | Used for |
+| Screen | What's on it |
 |---|---|
-| Accessibility | Keystrokes, text, window tiling, media keys, call controls, window titles |
-| Automation | Spotify, Music, Safari and Chrome (current tab URL), Terminal, System Events. macOS asks per app, the first time. |
-| Calendar | Agenda, next event, lecture detection |
-| Reminders | Optional: mirrors your top 3 to Reminders |
-| Full Disk Access | Reading which Focus is active (`~/Library/DoNotDisturb`) |
-| Input Monitoring | Recording keystroke macros |
+| **Today** | The day dial: what's done, what's planned, what needs you. Around it: your next meeting, tasks, portfolio, music, signals and agenda |
+| **Portfolio** | Positions you enter yourself, with quotes, dividends, allocation and price alerts |
+| **Agenda** | Calendar and Notion on one timeline, with clashes flagged |
+| **Signals** | Only the mail and messages that need something from you: handle, park or mute |
+| **Media** | What's playing. The room takes the album cover's colours |
 
-## Integrations
+![Signals: one message at a time, with Open in Mail, Later and Not important](docs/cockpit/signals.webp)
 
-Every integration has its own pane in the helper's Preferences and a status
-dot in the menu bar.
+![Media: the room takes the colours of the album cover](docs/cockpit/media.webp)
 
-- **Trading bot:** simulated until you point it at your bot. The contract
-  (`GET /status`, optional `/events` and `/pnl`, `POST /pause`, `/resume`
-  and `/close-all`, field mapping, webhook) is in
-  [docs/BOT-API.md](docs/BOT-API.md).
-- **WHOOP:** create an app on the [WHOOP developer dashboard](https://developer.whoop.com)
-  with redirect URI `http://localhost:8080`, then paste its client ID and
-  secret into **Preferences → WHOOP**, click **Save**, then **Connect WHOOP**. This uses the
-  v2 API (v1 was retired), with the scopes recovery, cycles, sleep, profile,
-  body measurement and offline. Tokens refresh themselves and are stored in
-  the Keychain.
-- **Focus:** macOS has no API for turning Focus on or off, so the helper runs
-  Shortcuts. In the Shortcuts app, create one shortcut per mode named exactly
-  `Focus: <Mode>`. For example, `Focus: Work` holds a single **Set Focus →
-  Work → On** action. Also create `Focus: Off` with **Turn Focus Off**. The
-  helper finds them automatically; **Preferences → Focus** lists what it
-  detected.
-- **Calendar and Reminders:** EventKit, all calendars, live updates.
-- **Music:** Spotify and Apple Music, with artwork. Track changes arrive
-  instantly, and the players are only queried while they're running.
-- **Weather:** Open-Meteo, no key needed. The location is Antwerp by
-  default; change it in **Preferences → Brief & Timers**.
-- **PortTracker:** net worth, movers and turbos from `GET /api/market/standby`.
-  Set the base URL and an auth header in **Preferences → PortTracker**.
-  PortTracker authenticates with a Supabase session, so the header is
-  currently a `Cookie`. A token path on that route would make this robust.
-- **Git:** status, pull, push, fetch, commit-all and stash for the
-  repositories you add under **Preferences → Git**. The Xcode page picks up
-  the repository of the open project.
+The window follows the sky: dawn, day, dusk and night each have their own look.
 
-## Beyond the iPad
+## Set it up on a Mac
 
-- **Widgets:** Trading Bot, Recovery and Desk, on the Home Screen and Lock
-  Screen. The buttons are interactive, so you can pause the bot or start a
-  focus block without opening the app.
-- **Live Activity (iPhone):** the bot's P&L, your recovery and the running
-  timer, on the Lock Screen and in the Dynamic Island.
-- **Control Center controls (iOS 18):** Bot, Mic, Focus Session, Start the
-  Day.
-- **Siri and Shortcuts:**
-  - "Open trading view on my iPad with Control Center"
-  - "Pause the bot with Control Center"
-  - "How's my bot doing in Control Center"
-  - "Start a focus session with Control Center"
-  - "Good morning Control Center"
-  - "Mute my Mac with Control Center"
-- **USB-C:** plug the iPad in and trust the Mac. The same encrypted link then
-  runs over the cable, and the top bar shows **USB-C**. It falls back to Wi-Fi
-  on its own when you unplug.
-- **Several Macs:** pair each one. The app connects to whichever is around,
-  and **Settings → Connection** lets you pick.
-- **Local API:** scripts, cron jobs, Raycast or your bot can drive the hub
-  over `127.0.0.1:52521`:
+Cockpit starts empty. The bar at the top of Today connects your sources, and you can skip any of them:
 
-  ```sh
-  TOKEN=$(defaults read be.yorben.controlcenter.helper localAPIToken)
-  curl -H "Authorization: Bearer $TOKEN" -X POST localhost:52521/v1/toast -d '{"title":"Build done","style":"success"}'
-  curl -H "Authorization: Bearer $TOKEN" -X POST localhost:52521/v1/scene -d '{"id":"startDay"}'
-  curl -H "Authorization: Bearer $TOKEN" -X POST localhost:52521/v1/action -d '{"type":"media","command":"next"}'
-  curl -H "Authorization: Bearer $TOKEN" -X POST localhost:52521/v1/navigate -d '{"page":"bot"}'
-  ```
+| Source | What it adds | How |
+|---|---|---|
+| Calendar | Today's events and clashes | Click **Calendar**, then Allow |
+| Full Disk Access | Mail and Messages, read on your Mac | **System Settings → Privacy & Security → Full Disk Access**, add Cockpit, then reopen it |
+| Contacts | Names instead of phone numbers | Click **Contacts**, then Allow |
+| Notifications | Price alerts, meeting reminders, briefings | Click **Notifications**, then Allow |
+| Notion | Your tasks and deadlines, two-way | Sign in with Notion, then pick your tasks database |
+| Gemini | Ask Cockpit and the briefings | Optional, with your own API key from [Google AI Studio](https://aistudio.google.com/apikey) |
 
-  The routes are `GET /v1/health`, `GET /v1/state` and `GET /v1/workspace`,
-  plus `POST` to `/v1/action`, `/v1/scene`, `/v1/navigate`, `/v1/toast`,
-  `/v1/bot/event` and `/v1/bot/status`.
+Shortcuts: **⌘1** to **⌘5** switch screens, **⌘K** or **⌥Space** opens Ask Cockpit, **⌃⌥N** is quick capture.
 
-## Customising
+After an update, macOS asks for these permissions again, because the app isn't signed with a paid Apple certificate.
 
-- **On the iPad:** tap the pencil in the top bar to drag tiles, resize them,
-  or edit any key. Every key is a `ButtonAction`: key combos (AZERTY-safe), text with
-  `{{date}}`, `{{url}}` and `{{clipboard}}` templates, AppleScript, shell,
-  Shortcuts, window tiling, media, call controls, timers, git, scenes, and
-  macros, which you can record on the Mac. **Settings** covers context rules
-  (which page shows when), app mappings, scenes, the bottom strip, Pomodoro
-  lengths and the Morning Brief window.
-- **By hand:** the whole layout lives in
-  `~/Library/Application Support/ControlCenter/workspace.json`, which the
-  helper watches. Save it and every device updates. **Settings → Export &
-  Import** shares it as JSON.
+## Privacy
 
-## Development
+- No account and no tracking. Everything Cockpit stores stays on your computer.
+- Mail and Messages are read-only. Cockpit never sends or deletes anything; it opens the message in Mail or Messages.
+- Without a Gemini key, nothing from your mail, messages or calendar goes to an AI service. With one, Ask Cockpit and the briefings send Google what they work with: event and task titles, senders and subjects of mail that needs you, the first lines of unread messages, your portfolio total and what's playing. Asking for a mail's TL;DR sends that mail.
+- Quotes come from Yahoo Finance (European ones are about 15 minutes late). Travel times come from Apple Maps, the weather from Open-Meteo.
 
-```sh
-cd Packages/ControlCenterKit && swift test    # protocol, crypto, context engine, grid, simulation
-```
+## Good to know
 
-| Switch | Effect |
-|---|---|
-| `-CCDemo` / `-CCDemoHome` / `-CCPage <id>` | App launch arguments: demo hub, start on Home, pin a page |
-| `CC_INSTANCE=test` | Run a second, isolated helper next to your real one: its own identity, data, random port, and secrets in a file instead of the Keychain |
-| `CC_E2E=1` | Helper without prompts, sounds or login item, logging to stdout |
-| `CC_PRINT_PAIRING_CODE=1` | Print the pairing code to stdout |
+- On a Mac, music works with Apple Music. On Windows it works with anything in the Windows media controls, such as Spotify.
+- On Windows you connect Google Calendar with its secret iCal link and Gmail with an app password. The setup guide is in the zip.
+- The portfolio counts in euros.
 
-The wire protocol is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
+## What's in this repository
 
-## Notes
-
-- **iPad Pro (M1) has no Taptic Engine.** Keys use a soft key-click sound and
-  a light acknowledgement glow when the Mac confirms. iPhones also get
-  haptics.
-- **Google Meet** controls work while its tab is in front, since Meet has no
-  app.
-- **The USB-C bridge** follows Apple's usbmux protocol but hasn't been tested
-  against a physical iPad yet. Wi-Fi remains the default path.
+The releases are the Cockpit dashboard for Mac and Windows. The source code here is **Control Center**, an earlier project: an iPad and iPhone control surface with a Mac helper. It has its own page: [docs/CONTROL-CENTER.md](docs/CONTROL-CENTER.md).
 
 ## More apps by Yorben
 
