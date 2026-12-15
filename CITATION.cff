@@ -5,6 +5,6 @@ authors:
     given-names: "Yorben"
     website: "https://yorben.me/cockpit/"
 title: "Cockpit: a daily dashboard for Mac and Windows"
-version: 1.1.0
-date-released: 2026-12-12
+version: 1.1.1
+date-released: 2026-12-15
 url: "https://github.com/Yvsleyen00941/Cockpit"

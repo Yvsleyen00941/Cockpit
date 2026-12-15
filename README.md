@@ -16,7 +16,7 @@
 
 ## Download
 
-**Mac** (macOS 26 or later, Apple silicon and Intel): [Cockpit-macOS-v1.1.0.zip](https://github.com/Yvsleyen00941/Cockpit/releases/download/v1.1.0/Cockpit-macOS-v1.1.0.zip), or with Homebrew:
+**Mac** (macOS 26 or later, Apple silicon and Intel): [Cockpit-macOS-v1.1.1.zip](https://github.com/Yvsleyen00941/Cockpit/releases/download/v1.1.1/Cockpit-macOS-v1.1.1.zip), or with Homebrew:
 
 ```bash
 brew install --cask Yvsleyen00941/tap/cockpit
@@ -24,7 +24,7 @@ brew install --cask Yvsleyen00941/tap/cockpit
 
 Cockpit isn't notarized, so macOS won't open it the first time. Go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
-**Windows** (10 and 11): [x64](https://github.com/Yvsleyen00941/Cockpit/releases/download/v1.1.0/Cockpit-Windows-x64-v1.0.0.zip) for almost every PC, [ARM64](https://github.com/Yvsleyen00941/Cockpit/releases/download/v1.1.0/Cockpit-Windows-ARM64-v1.0.0.zip) for Snapdragon laptops. Unzip and open `Cockpit.exe`. SmartScreen may ask once: **More info → Run anyway**.
+**Windows** (10 and 11): [x64](https://github.com/Yvsleyen00941/Cockpit/releases/download/v1.1.1/Cockpit-Windows-x64-v1.1.1.zip) for almost every PC, [ARM64](https://github.com/Yvsleyen00941/Cockpit/releases/download/v1.1.1/Cockpit-Windows-ARM64-v1.1.1.zip) for Snapdragon laptops. Unzip and open `Cockpit.exe`. SmartScreen may ask once: **More info → Run anyway**.
 
 ## What it shows
 
